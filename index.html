@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b1b">
+  <title>SofÃ­a, mi amorcito</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: #f5f2ff;
+      background:
+        radial-gradient(ellipse at 50% 100%, #38245a 0, transparent 48%),
+        radial-gradient(ellipse at 8% 18%, #e9348b30 0, transparent 30%),
+        radial-gradient(ellipse at 92% 78%, #00e5ff20 0, transparent 35%),
+        linear-gradient(155deg, #080b1b 4%, #11132b 54%, #201538 100%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .moon {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 30%, #fff1d2 0, #f6bdd0 38%, #cc74c6 73%, #784bb7 100%);
+      box-shadow: 0 0 25px #ff5ca880, 0 0 70px #df38ff55, 0 0 130px #00e5ff26;
+      z-index: 0;
+    }
+
+    .moon::before, .moon::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #9c5eaa45;
+      box-shadow: inset 3px 3px 8px #50245c22;
+    }
+
+    .moon::before { width: 18%; height: 18%; top: 25%; left: 24%; }
+    .moon::after { width: 11%; height: 11%; top: 58%; left: 62%; }
+
+    .card {
+      position: relative;
+      width: min(90vw, 460px);
+      padding: 30px 30px 28px;
+      overflow: hidden;
+      text-align: center;
+      background: linear-gradient(145deg, #101329ed, #0b0e20f2);
+      border: 1px solid #ff55b65c;
+      border-radius: 18px;
+      box-shadow: 0 0 28px #ff32a522, 0 0 55px #00e5ff12, inset 0 0 25px #8e3d8d12;
+      backdrop-filter: blur(10px);
+      animation: arrive .8s ease-out both;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #00e5ff;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00e5ff88;
+    }
+
+    h1 {
+      margin: 0;
+      color: #fff4fc;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      font-size: clamp(2.4rem, 11vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-shadow: 0 0 8px #ff55b6, 0 0 25px #ff35acaa;
+    }
+
+    .subtitle {
+      margin: 8px 0 21px;
+      color: #f2b5dc;
+      font-size: .9rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .portrait {
+      position: relative;
+      display: grid;
+      width: clamp(205px, 58vw, 250px);
+      height: clamp(205px, 58vw, 250px);
+      margin: 0 auto 22px;
+      place-items: center;
+      border-radius: 50%;
+      isolation: isolate;
+    }
+
+    .cat {
+      position: relative;
+      z-index: 1;
+      width: 135px;
+      height: 114px;
+      margin-top: 25px;
+      border-radius: 48% 48% 46% 46%;
+      background: #12131e;
+      box-shadow: inset -8px -5px 0 #090a12, 0 10px 20px #11101d88;
+    }
+
+    .ear {
+      position: absolute;
+      top: -21px;
+      width: 43px;
+      height: 52px;
+      background: #12131e;
+      border-radius: 10px 35px 5px 5px;
+      z-index: 0;
+    }
+
+    .ear.left { left: 7px; transform: rotate(-17deg); }
+    .ear.right { right: 7px; transform: rotate(17deg) scaleX(-1); }
+    .ear::after {
+      content: "";
+      position: absolute;
+      inset: 12px 10px 9px;
+      border-radius: 8px 24px 5px 5px;
+      background: #c95d9a;
+    }
+
+    .eye {
+      position: absolute;
+      top: 43px;
+      width: 9px;
+      height: 13px;
+      border-radius: 50%;
+      background: #00f0ff;
+      box-shadow: 0 0 8px #00e5ff, 0 0 18px #00e5ff99;
+    }
+
+    .eye.left { left: 35px; }
+    .eye.right { right: 35px; }
+
+    .muzzle {
+      position: absolute;
+      top: 62px;
+      left: 50%;
+      width: 30px;
+      height: 17px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: #595365;
+    }
+
+    .nose {
+      position: absolute;
+      top: 61px;
+      left: 50%;
+      width: 8px;
+      height: 6px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 55% 55%;
+      background: #ff65b5;
+    }
+
+    .whiskers {
+      position: absolute;
+      top: 68px;
+      width: 26px;
+      height: 1px;
+      background: #e6d7f0;
+      box-shadow: 0 7px #e6d7f0;
+    }
+
+    .whiskers.left { left: 7px; transform: rotate(8deg); }
+    .whiskers.right { right: 7px; transform: rotate(-8deg); }
+
+    .heart {
+      position: absolute;
+      top: 17px;
+      right: 23px;
+      color: #ff55b6;
+      font-size: 2.2rem;
+      transform-origin: center;
+      animation: heartbeat 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 9px #ff55b6);
+    }
+
+    .message {
+      max-width: 325px;
+      margin: 0 auto 23px;
+      color: #f0eafa;
+      font-size: .98rem;
+      line-height: 1.65;
+    }
+
+    .message strong { color: #ff8acb; text-shadow: 0 0 9px #ff55b655; }
+
+    .signature {
+      margin: 21px 0 0;
+      color: #00e5ff;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: #ff55b6;
+      animation: drift 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sparkle.one { top: 18%; left: 12%; font-size: 1.4rem; color: #ff55b6; }
+    .sparkle.two { right: 11%; bottom: 17%; font-size: 1.1rem; color: #00e5ff; animation-delay: -2s; }
+    .sparkle.three { top: 12%; right: 18%; font-size: .9rem; animation-delay: -3s; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.19); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.12); }
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(-8deg); opacity: .7; }
+      50% { transform: translateY(-10px) rotate(8deg); opacity: 1; }
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(16px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <span class="sparkle one" aria-hidden="true">âœ¦</span>
+  <span class="sparkle two" aria-hidden="true">âœ§</span>
+  <span class="sparkle three" aria-hidden="true">âœ¦</span>
+
+  <main class="card">
+    <p class="eyebrow">Â¿Existen finales felices en Night City contigo?</p>
+    <h1>SofÃ­a</h1>
+    <p class="subtitle">mi amorcito</p>
+
+    <div class="portrait" role="img" aria-label="Meli, una gatita negra frente a una luna neÃ³n">
+      <span class="moon" aria-hidden="true"></span>
+      <div class="cat" aria-hidden="true">
+        <span class="ear left"></span><span class="ear right"></span>
+        <span class="eye left"></span><span class="eye right"></span>
+        <span class="muzzle"></span><span class="nose"></span>
+        <span class="whiskers left"></span><span class="whiskers right"></span>
+      </div>
+      <span class="heart" aria-hidden="true">â™¥</span>
+    </div>
+
+    <p class="message">
+      <strong>SofÃ­a</strong>, te amo musho, mi amorshito.
+      Quiero llevarte a la luna conmigo. Y a Meli tambiÃ©n.
+    </p>
+    <p class="signature">â€” Juntos hasta la luna â™¥</p>
+  </main>
+</body>
+</html>
